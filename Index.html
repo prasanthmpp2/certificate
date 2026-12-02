@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b70">
+  <title>Smart Certificate Portal</title>
+  <style>
+    :root{--navy:#123b70;--blue:#2166bd;--sky:#eef5ff;--ink:#18283d;--muted:#66758a;--line:#dce5f0;--white:#fff;--green:#177044;--red:#a52b36;--shadow:0 18px 60px rgba(24,58,101,.12)}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:linear-gradient(135deg,#f4f8fe 0%,#eaf2fc 52%,#f8fbff 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .topbar{height:72px;background:rgba(255,255,255,.88);border-bottom:1px solid rgba(207,221,239,.8);display:flex;align-items:center;padding:0 max(24px,calc((100% - 1120px)/2));gap:12px}
+    .brand-mark{height:38px;width:38px;border-radius:12px;background:var(--navy);display:grid;place-items:center;color:white}.brand-mark svg{width:22px;height:22px}.brand-name{font-size:15px;font-weight:750;letter-spacing:.01em;color:var(--navy)}.secure-label{margin-left:auto;color:#60748c;font-size:12px;display:flex;align-items:center;gap:7px}.secure-dot{width:7px;height:7px;background:#38a675;border-radius:50%}
+    main{width:min(100% - 36px,1040px);margin:48px auto 64px}.intro{text-align:center;margin-bottom:30px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.intro h1{font-size:clamp(30px,5vw,44px);line-height:1.13;letter-spacing:-.04em;margin:11px 0;color:var(--navy)}.intro p{margin:0 auto;color:var(--muted);font-size:15px;max-width:520px;line-height:1.65}
+    .layout{display:grid;grid-template-columns:minmax(300px,.84fr) minmax(340px,1.16fr);gap:22px;align-items:start}.card{background:var(--white);border:1px solid #e4ebf4;border-radius:18px;box-shadow:var(--shadow)}.form-card{padding:30px}.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:24px}.step{width:34px;height:34px;background:var(--sky);color:var(--blue);border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:800}.section-heading h2{font-size:17px;margin:0;color:var(--navy)}.section-heading p{font-size:12px;color:var(--muted);margin:4px 0 0}
+    label{display:block;font-size:12px;font-weight:700;color:#34465c;margin:17px 0 7px}.input-wrap{position:relative}.input-wrap svg{position:absolute;left:13px;top:13px;width:17px;height:17px;color:#8292a7}.input-wrap input{width:100%;height:44px;border:1px solid var(--line);border-radius:9px;padding:0 13px 0 40px;font:inherit;font-size:14px;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}.input-wrap input:focus{border-color:#5791d7;box-shadow:0 0 0 3px rgba(53,124,206,.12)}.input-wrap input::placeholder{color:#9aa7b7}.hint{font-size:11px;color:#8290a0;margin:7px 0 0}.submit{margin-top:23px;border:0;width:100%;height:47px;background:var(--blue);color:white;border-radius:9px;font:inherit;font-size:14px;font-weight:750;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .2s,transform .2s}.submit:hover{background:var(--navy);transform:translateY(-1px)}.submit:disabled{opacity:.68;cursor:wait;transform:none}.submit svg{width:17px;height:17px}.privacy{display:flex;gap:8px;align-items:flex-start;margin:17px 0 0;color:#77869a;font-size:11px;line-height:1.5}.privacy svg{width:14px;height:14px;flex:none;margin-top:1px;color:#6681a1}
+    .result-card{padding:24px;min-height:345px}.result-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.result-top h2{font-size:15px;color:var(--navy);margin:0}.preview-tag{border-radius:20px;background:#f0f5fb;color:#62758e;font-size:10px;font-weight:700;padding:6px 9px;letter-spacing:.03em}.empty{min-height:265px;border:1px dashed #ccd8e7;border-radius:12px;background:#fafcff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;color:var(--muted)}.empty-icon{width:52px;height:52px;background:#eff5fc;border-radius:16px;display:grid;place-items:center;color:#6e91ba;margin-bottom:14px}.empty-icon svg{width:25px;height:25px}.empty strong{font-size:13px;color:#465a72;margin-bottom:6px}.empty span{max-width:260px;font-size:12px;line-height:1.5}.detail-grid{display:none;grid-template-columns:1fr 1fr;gap:12px}.detail-item{min-width:0;border:1px solid #e4ebf4;border-radius:10px;background:#fbfdff;padding:14px}.detail-item.wide{grid-column:1/-1}.detail-label{display:block;color:#74849a;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}.detail-value{display:block;color:var(--navy);font-size:14px;font-weight:700;overflow-wrap:anywhere}.generate-button{display:none;width:100%;min-height:44px;margin-top:14px;border:0;border-radius:9px;background:var(--blue);color:#fff;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.generate-button:hover{background:var(--navy)}.generate-button:disabled{opacity:.68;cursor:wait}.pdf-panel{display:none;margin-top:16px}.pdf-panel iframe{display:block;width:100%;height:360px;border:1px solid #e0e7ef;border-radius:10px;background:#f1f4f8}.pdf-download{display:flex;margin-top:10px;min-height:43px;width:100%;text-decoration:none;background:#edf5ff;border:1px solid #d6e6fa;color:var(--navy);font:inherit;font-size:13px;font-weight:750;align-items:center;justify-content:center;gap:9px;border-radius:9px;cursor:pointer}.pdf-download:hover{background:#e1efff}.feedback{display:none;padding:11px 13px;border-radius:9px;font-size:12px;line-height:1.5;margin-top:15px}.feedback.error{display:block;color:var(--red);background:#fff2f2;border:1px solid #f5d6d8}.feedback.success{display:block;color:var(--green);background:#effaf4;border:1px solid #cfecda}.loading{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.5);border-top-color:white;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}footer{text-align:center;font-size:11px;color:#8592a3;margin-top:24px}
+    @media(max-width:760px){main{margin-top:32px}.layout{grid-template-columns:1fr}.form-card{padding:24px}.result-card{padding:20px;min-height:unset}.empty{min-height:220px}.topbar{height:64px}.secure-label{font-size:0}.secure-dot{width:8px;height:8px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3.8h8l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20z"/><path d="M14 4v4h4M8.8 13h6.5M8.8 16.5h6.5"/><path d="m9 10 1.1 1.1L12.4 9"/></svg></div>
+    <div class="brand-name">Certificate Portal</div><div class="secure-label"><i class="secure-dot"></i>Secure certificate access</div>
+  </header>
+  <main>
+    <section class="intro"><div class="eyebrow">Participant lookup</div><h1>Find your certificate</h1><p>Enter the name and email address you registered with to look up your participant details.</p></section>
+    <section class="layout" aria-label="Certificate request">
+      <form class="card form-card" id="certificateForm" novalidate>
+        <div class="section-heading"><span class="step">01</span><div><h2>Search participant records</h2><p>Use the details from your registration</p></div></div>
+        <label for="fullName">Full name</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1.2a7 7 0 0 1 14 0V20z"/></svg><input id="fullName" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Lee" maxlength="120" required></div>
+        <label for="email">Registered email address</label><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 5.5L19.5 7"/></svg><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required></div><p class="hint">This must match the email used during registration.</p>
+        <button class="submit" id="submitButton" type="submit"><span id="buttonLabel">Search Certificate</span><svg id="buttonArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Your information is only used to verify your certificate eligibility.</p>
+      </form>
+      <section class="card result-card" aria-live="polite" aria-label="Participant search result"><div class="result-top"><h2>Participant details</h2><span class="preview-tag">SEARCH RESULT</span></div>
+        <div class="empty" id="emptyState"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3.8h8l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20z"/><path d="M14 4v4h4M8.5 13h7M8.5 16.5h4"/></svg></div><strong>No participant searched yet</strong><span>Submit your registered name and email to check for a matching participant record.</span></div>
+        <div class="detail-grid" id="participantDetails">
+          <div class="detail-item wide"><span class="detail-label">Name</span><span class="detail-value" id="resultName"></span></div>
+          <div class="detail-item wide"><span class="detail-label">Event</span><span class="detail-value" id="resultEvent"></span></div>
+          <div class="detail-item"><span class="detail-label">Date</span><span class="detail-value" id="resultDate"></span></div>
+          <div class="detail-item"><span class="detail-label">Certificate ID</span><span class="detail-value" id="resultCertificateId"></span></div>
+        </div>
+        <button class="generate-button" id="generateButton" type="button">Generate certificate PDF</button>
+        <div class="pdf-panel" id="pdfPanel">
+          <iframe id="pdfPreview" title="Generated certificate PDF preview"></iframe>
+          <button class="pdf-download" id="pdfDownload" type="button">Download Certificate</button>
+        </div>
+        <div class="feedback" id="feedback" role="status"></div>
+      </section>
+    </section>
+    <footer>Need help? Contact your event administrator.</footer>
+  </main>
+  <script>
+    const form = document.getElementById('certificateForm');
+    const nameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const button = document.getElementById('submitButton');
+    const buttonLabel = document.getElementById('buttonLabel');
+    const buttonArrow = document.getElementById('buttonArrow');
+    const feedback = document.getElementById('feedback');
+    const emptyState = document.getElementById('emptyState');
+    const participantDetails = document.getElementById('participantDetails');
+    const generateButton = document.getElementById('generateButton');
+    const pdfPanel = document.getElementById('pdfPanel');
+    let requestInProgress = false;
+    let generationInProgress = false;
+    let currentMatch = null;
+    let currentPdfObjectUrl = null;
+    let currentPdfFileName = '';
+
+    nameInput.addEventListener('input', function() { nameInput.setCustomValidity(''); });
+    emailInput.addEventListener('input', function() { emailInput.setCustomValidity(''); });
+    [nameInput, emailInput].forEach(function(input) {
+      input.addEventListener('input', function() {
+        if (!currentMatch) return;
+        currentMatch = null;
+        participantDetails.style.display = 'none';
+        generateButton.style.display = 'none';
+        pdfPanel.style.display = 'none';
+        clearPdfPreview();
+        emptyState.style.display = 'flex';
+        feedback.className = 'feedback';
+        feedback.textContent = '';
+      });
+    });
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      if (requestInProgress || generationInProgress) return;
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      currentMatch = null;
+      participantDetails.style.display = 'none';
+      generateButton.style.display = 'none';
+      pdfPanel.style.display = 'none';
+      clearPdfPreview();
+      emptyState.style.display = 'flex';
+      feedback.className = 'feedback';
+      feedback.textContent = '';
+      nameInput.setCustomValidity(name.length < 2 ? 'Enter your full name (at least 2 characters).' : (name.length > 120 ? 'Your name must be 120 characters or fewer.' : ''));
+      emailInput.setCustomValidity(email.length > 254 ? 'Email must be 254 characters or fewer.' : '');
+      if (!form.reportValidity()) return;
+      nameInput.value = name;
+      emailInput.value = email;
+      const runner = window.google && window.google.script && window.google.script.run;
+      if (!runner) {
+        showError('Certificate search is available from the deployed Google Apps Script web app.');
+        return;
+      }
+
+      requestInProgress = true;
+      setBusy(true);
+      runner.withSuccessHandler(showResult).withFailureHandler(showRequestError).searchCertificate(name, email);
+    });
+
+    function setBusy(busy, busyLabel) {
+      button.disabled = busy;
+      buttonLabel.textContent = busy ? (busyLabel || 'Searching…') : 'Search Certificate';
+      buttonArrow.style.display = busy ? 'none' : 'block';
+      if (busy) {
+        let spinner = document.createElement('span'); spinner.className = 'loading'; spinner.id = 'loadingSpinner'; spinner.setAttribute('aria-hidden', 'true'); button.appendChild(spinner);
+      } else { const spinner = document.getElementById('loadingSpinner'); if (spinner) spinner.remove(); }
+    }
+
+    function showResult(result) {
+      requestInProgress = false;
+      setBusy(false);
+      if (!result || !result.ok || !result.participant) {
+        participantDetails.style.display = 'none';
+        emptyState.style.display = 'flex';
+        showError(result && result.message ? result.message : 'No matching participant was found. Check your details and try again.');
+        return;
+      }
+      const participant = result.participant;
+      document.getElementById('resultName').textContent = participant.name || '';
+      document.getElementById('resultEvent').textContent = participant.event || '';
+      document.getElementById('resultDate').textContent = participant.date || '—';
+      document.getElementById('resultCertificateId').textContent = participant.certificateId || '—';
+      currentMatch = { name: participant.name, email: participant.email };
+      emptyState.style.display = 'none';
+      participantDetails.style.display = 'grid';
+      generateButton.style.display = 'block';
+      feedback.className = 'feedback success';
+      feedback.textContent = 'Participant verified. Preparing your certificate PDF…';
+      startCertificateGeneration(currentMatch);
+    }
+
+    generateButton.addEventListener('click', function() {
+      startCertificateGeneration(currentMatch);
+    });
+
+    function startCertificateGeneration(match) {
+      if (!match || generationInProgress) return;
+      const runner = window.google && window.google.script && window.google.script.run;
+      if (!runner) {
+        showError('Certificate generation is available from the deployed Google Apps Script web app.');
+        return;
+      }
+      generationInProgress = true;
+      requestInProgress = true;
+      setGenerateBusy(true);
+      setBusy(true, 'Generating PDF…');
+      pdfPanel.style.display = 'none';
+      clearPdfPreview();
+      feedback.className = 'feedback success';
+      feedback.textContent = 'Generating your personalized certificate PDF…';
+      const requestedMatch = match;
+      runner.withSuccessHandler(function(result) {
+        if (currentMatch !== requestedMatch) {
+          generationInProgress = false;
+          requestInProgress = false;
+          setGenerateBusy(false);
+          setBusy(false);
+          return;
+        }
+        showGeneratedPdf(result);
+      }).withFailureHandler(function() {
+        if (currentMatch !== requestedMatch) {
+          generationInProgress = false;
+          requestInProgress = false;
+          setGenerateBusy(false);
+          setBusy(false);
+          return;
+        }
+        showGenerationError();
+      }).generateCertificate(requestedMatch.name, requestedMatch.email);
+    }
+
+    function setGenerateBusy(busy) {
+      generateButton.disabled = busy;
+      generateButton.textContent = busy ? 'Generating PDF…' : 'Generate certificate PDF';
+      if (busy) {
+        const spinner = document.createElement('span');
+        spinner.className = 'loading';
+        spinner.id = 'generateSpinner';
+        spinner.setAttribute('aria-hidden', 'true');
+        generateButton.appendChild(spinner);
+      } else {
+        const spinner = document.getElementById('generateSpinner');
+        if (spinner) spinner.remove();
+      }
+    }
+
+    function showGeneratedPdf(result) {
+      generationInProgress = false;
+      requestInProgress = false;
+      setBusy(false);
+      setGenerateBusy(false);
+      if (!result || !result.ok || !result.base64 || !result.fileName) {
+        showError(result && result.message ? result.message : 'The certificate PDF could not be generated. Please try again.');
+        return;
+      }
+      try {
+        const binary = window.atob(result.base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const blob = new Blob([bytes], { type: result.mimeType || 'application/pdf' });
+        clearPdfPreview();
+        currentPdfObjectUrl = window.URL.createObjectURL(blob);
+        currentPdfFileName = result.fileName;
+        document.getElementById('pdfPreview').src = currentPdfObjectUrl;
+        pdfPanel.style.display = 'block';
+        feedback.className = 'feedback success';
+        feedback.textContent = 'Your certificate PDF is ready to preview and download.';
+      } catch (error) {
+        clearPdfPreview();
+        showError('The certificate was generated, but this browser could not open the PDF preview. Try generating it again or use another browser.');
+      }
+    }
+
+    document.getElementById('pdfDownload').addEventListener('click', function() {
+      if (!currentPdfObjectUrl || !currentPdfFileName) {
+        showError('The PDF download is not available. Generate the certificate again, then retry.');
+        return;
+      }
+      try {
+        const downloadLink = document.createElement('a');
+        downloadLink.href = currentPdfObjectUrl;
+        downloadLink.download = currentPdfFileName;
+        downloadLink.style.display = 'none';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+        feedback.className = 'feedback success';
+        feedback.textContent = 'Your certificate download has started.';
+      } catch (error) {
+        showError('The PDF is ready, but the browser could not start the download. Try again or use the preview.');
+      }
+    });
+
+    function clearPdfPreview() {
+      document.getElementById('pdfPreview').removeAttribute('src');
+      if (currentPdfObjectUrl) window.URL.revokeObjectURL(currentPdfObjectUrl);
+      currentPdfObjectUrl = null;
+      currentPdfFileName = '';
+    }
+
+    function showGenerationError() {
+      generationInProgress = false;
+      requestInProgress = false;
+      setBusy(false);
+      setGenerateBusy(false);
+      showError('We could not generate the certificate right now. Please try again later.');
+    }
+
+    function showError(message) {
+      feedback.className = 'feedback error';
+      feedback.textContent = message;
+    }
+
+    function showRequestError() {
+      requestInProgress = false;
+      setBusy(false);
+      showError('We could not complete your request right now. Please try again in a moment.');
+    }
+
+  </script>
+</body>
+</html>
